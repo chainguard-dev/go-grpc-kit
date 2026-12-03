@@ -37,7 +37,7 @@ jobs:
           check-latest: true
           cache: false
 
-      - uses: chainguard-dev/actions/gofmt@d496b2ab65497cac13d77ccd5038b8aae7e8c43b # v1.8.2
+      - uses: chainguard-dev/actions/gofmt@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
         with:
           args: -s
 
@@ -66,7 +66,7 @@ jobs:
           check-latest: true
           cache: false
 
-      - uses: chainguard-dev/actions/goimports@d496b2ab65497cac13d77ccd5038b8aae7e8c43b # v1.8.2
+      - uses: chainguard-dev/actions/goimports@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
 
   golangci-lint:
     name: golangci-lint
@@ -124,10 +124,10 @@ jobs:
           check-latest: true
           cache: false
 
-      - uses: chainguard-dev/actions/trailing-space@d496b2ab65497cac13d77ccd5038b8aae7e8c43b # v1.8.2
+      - uses: chainguard-dev/actions/trailing-space@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
         if: ${{ always() }}
 
-      - uses: chainguard-dev/actions/eof-newline@d496b2ab65497cac13d77ccd5038b8aae7e8c43b # v1.8.2
+      - uses: chainguard-dev/actions/eof-newline@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
         if: ${{ always() }}
 
       - uses: chainguard-actions/reviewdog-action-tflint@8460b34608a243499578ee28dcab26656b1287e9 # v1.29.0
