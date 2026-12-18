@@ -136,7 +136,7 @@ jobs:
           github_token: ${{ secrets.github_token }}
           fail_level: warning
 
-      - uses: chainguard-actions/reviewdog-action-misspell@f31accef3c70f60bae8cc3eb7b67c6c62cfc22d5 # v1.31.1
+      - uses: chainguard-actions/reviewdog-action-misspell@920e28c924770b8371859d28fca71022c8ef0608 # v1.31.1
         if: ${{ always() }}
         with:
           github_token: ${{ secrets.github_token }}
