@@ -20,13 +20,15 @@ import (
 )
 
 func TestGetEnv(t *testing.T) {
-	old := os.Getenv("GRPC_CLIENT_MAX_RETRY")
-	defer os.Setenv("GRPC_CLIENT_MAX_RETRY", old)
+	t.Setenv("GRPC_CLIENT_MAX_RETRY", "")
+	unsetEnv(t, "ENABLE_CLIENT_HANDLING_TIME_HISTOGRAM")
+	unsetEnv(t, recvEnv)
+	unsetEnv(t, sendEnv)
 
 	want := envStruct{
 		EnableClientHandlingTimeHistogram:      true,
-		EnableClientStreamReceiveTimeHistogram: true,
-		EnableClientStreamSendTimeHistogram:    true,
+		EnableClientStreamReceiveTimeHistogram: false,
+		EnableClientStreamSendTimeHistogram:    false,
 		GrpcClientMaxRetry:                     42,
 	}
 	t.Run("can change env right before usage", func(t *testing.T) {
