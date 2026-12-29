@@ -37,8 +37,8 @@ import (
 
 type envStruct struct {
 	EnableClientHandlingTimeHistogram      bool `envconfig:"ENABLE_CLIENT_HANDLING_TIME_HISTOGRAM" default:"true"`
-	EnableClientStreamReceiveTimeHistogram bool `envconfig:"ENABLE_CLIENT_STREAM_RECEIVE_TIME_HISTOGRAM" default:"true"`
-	EnableClientStreamSendTimeHistogram    bool `envconfig:"ENABLE_CLIENT_STREAM_SEND_TIME_HISTOGRAM" default:"true"`
+	EnableClientStreamReceiveTimeHistogram bool `envconfig:"ENABLE_CLIENT_STREAM_RECEIVE_TIME_HISTOGRAM" default:"false"`
+	EnableClientStreamSendTimeHistogram    bool `envconfig:"ENABLE_CLIENT_STREAM_SEND_TIME_HISTOGRAM" default:"false"`
 	GrpcClientMaxRetry                     uint `envconfig:"GRPC_CLIENT_MAX_RETRY" default:"0"`
 }
 
@@ -56,28 +56,34 @@ var (
 			logger.Warn("Failed to process environment variables", "error", err)
 		}
 
-		hopt := grpc_prometheus.WithHistogramBuckets(
-			[]float64{0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60, 120, 300, 600, 1200, 2400, 3666},
-		)
-
-		cmOpts := []grpc_prometheus.ClientMetricsOption{}
-
-		if init.env.EnableClientHandlingTimeHistogram {
-			cmOpts = append(cmOpts, grpc_prometheus.WithClientHandlingTimeHistogram(hopt))
-		}
-		if init.env.EnableClientStreamReceiveTimeHistogram {
-			cmOpts = append(cmOpts, grpc_prometheus.WithClientStreamRecvHistogram(hopt))
-		}
-		if init.env.EnableClientStreamSendTimeHistogram {
-			cmOpts = append(cmOpts, grpc_prometheus.WithClientStreamSendHistogram(hopt))
-		}
-
-		init.clientMetrics = grpc_prometheus.NewClientMetrics(cmOpts...)
+		init.clientMetrics = newClientMetrics(init.env)
 		prometheus.MustRegister(init.clientMetrics)
 
 		return init
 	})
 )
+
+// newClientMetrics builds the client metrics with the histograms that env
+// enables. It does not register them, so tests can call it more than once.
+func newClientMetrics(env envStruct) *grpc_prometheus.ClientMetrics {
+	hopt := grpc_prometheus.WithHistogramBuckets(
+		[]float64{0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60, 120, 300, 600, 1200, 2400, 3666},
+	)
+
+	cmOpts := []grpc_prometheus.ClientMetricsOption{}
+
+	if env.EnableClientHandlingTimeHistogram {
+		cmOpts = append(cmOpts, grpc_prometheus.WithClientHandlingTimeHistogram(hopt))
+	}
+	if env.EnableClientStreamReceiveTimeHistogram {
+		cmOpts = append(cmOpts, grpc_prometheus.WithClientStreamRecvHistogram(hopt))
+	}
+	if env.EnableClientStreamSendTimeHistogram {
+		cmOpts = append(cmOpts, grpc_prometheus.WithClientStreamSendHistogram(hopt))
+	}
+
+	return grpc_prometheus.NewClientMetrics(cmOpts...)
+}
 
 // ListenerForTest is to support bufnet in our testing.
 var ListenerForTest DialableListener

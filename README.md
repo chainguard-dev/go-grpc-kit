@@ -46,8 +46,8 @@ Configuration via environment variables:
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `ENABLE_CLIENT_HANDLING_TIME_HISTOGRAM` | `true` | Enable client handling time histogram |
-| `ENABLE_CLIENT_STREAM_RECEIVE_TIME_HISTOGRAM` | `true` | Enable client stream receive histogram |
-| `ENABLE_CLIENT_STREAM_SEND_TIME_HISTOGRAM` | `true` | Enable client stream send histogram |
+| `ENABLE_CLIENT_STREAM_RECEIVE_TIME_HISTOGRAM` | `false` | Enable client stream receive histogram |
+| `ENABLE_CLIENT_STREAM_SEND_TIME_HISTOGRAM` | `false` | Enable client stream send histogram |
 | `GRPC_CLIENT_MAX_RETRY` | `0` | Max retries (0 disables) |
 
 ### `pkg/metrics` — Prometheus Metrics & OpenTelemetry Tracing
